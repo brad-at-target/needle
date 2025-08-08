@@ -271,10 +271,14 @@ open class Component<DependencyType>: Scope {
     private let sharedInstanceLock = NSRecursiveLock()
     private var sharedInstances = [String: Any]()
     private lazy var name: String = {
-        let fullyQualifiedSelfName = String(describing: self)
+        let fullyQualifiedSelfName = needleFQN
         let parts = fullyQualifiedSelfName.components(separatedBy: ".")
         return parts.last ?? fullyQualifiedSelfName
     }()
+
+    open var needleFQN: String {
+        String(describing: self)
+    }
 
     // TODO: Replace this with an `open` method, once Swift supports extension
     // overriding methods.
